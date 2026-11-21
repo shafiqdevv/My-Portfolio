@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shafiq Wahidi – Full-Stack Developer</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{brand:{50:'#fdf3ef',100:'#fbe4db',200:'#f6c7b6',300:'#efa48a',400:'#e58a6a',500:'#D97757',600:'#c05a3a',700:'#a04830',800:'#833c2c',900:'#6c3427'}}}}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.18.0/dist/framer-motion.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.0/babel.min.js"></script>
+<style>html{scroll-behavior:smooth;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:5rem}body{font-family:Inter,system-ui,sans-serif}.grad{background:linear-gradient(90deg,#D97757,#efa48a,#c05a3a);-webkit-background-clip:text;background-clip:text;color:transparent}</style>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-200 antialiased transition-colors duration-300">
+<div id="root"></div>
+<script type="text/babel">
+const FM=window.Motion||window.FramerMotion;
+const {motion,useScroll,useSpring,AnimatePresence}=FM;
+const {useState,useEffect}=React;
+
+const P={sun:"M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z",moon:"M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z",monitor:"M3 4h18v12H3zM8 20h8M12 16v4",github:"M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",linkedin:"M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 2a2 2 0 110 4 2 2 0 010-4z",mail:"M3 5h18v14H3zM3 7l9 6 9-6",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2",download:"M12 3v12m0 0l-4-4m4 4l4-4M4 21h16",ext:"M14 3h7v7m0-7L10 14M19 14v6H4V5h6",layout:"M3 3h18v18H3zM3 9h18M9 21V9",server:"M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01",db:"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",rocket:"M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 012-4 12 12 0 019-5c0 3-1 6-5 9a22 22 0 01-4 2zM9 12H4s.5-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.5 4-2c1-1.6 0-5 0-5",code:"M16 18l6-6-6-6M8 6l-6 6 6 6",arrow:"M5 12h14m-6-6l6 6-6 6",menu:"M4 6h16M4 12h16M4 18h16",pin:"M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7a3 3 0 100 6 3 3 0 000-6z",star:"M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"};
+const I=({n,c="w-5 h-5"})=><svg className={c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P[n]}/></svg>;
+
+const CONTACT={whatsapp:"+93 700 000 000",email:"hello@example.com",linkedin:"https://linkedin.com/in/your-name",github:"https://github.com/your-name"};
+const TECH={JavaScript:"#F7DF1E",TypeScript:"#3178C6",React:"#61DAFB","Tailwind CSS":"#38BDF8",Python:"#3776AB",Django:"#44B78B",PostgreSQL:"#336791",Git:"#F05032",GitHub:"#8b8b8b"};
+const Chip=({t})=><span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 px-2.5 py-1 text-xs font-medium"><i className="w-2 h-2 rounded-full" style={{background:TECH[t]||"#D97757"}}/>{t}</span>;
+
+const services=[["layout","Frontend Development","Fast, accessible and pixel-perfect interfaces built with React, TypeScript and Tailwind CSS."],["server","Backend & APIs","Secure, scalable REST APIs and business logic with Django and Python."],["db","Database Design","Clean PostgreSQL schemas, migrations and query optimization."],["rocket","Full-Stack Products","From idea to deployment: complete web apps with authentication, dashboards and payments."],["code","Code Review & Refactoring","Cleaner, typed and maintainable codebases with better performance."],["star","UI Animation","Smooth, meaningful motion with Framer Motion that makes products feel alive."]];
+const projects=[
+{t:"TaskFlow Dashboard",d:"A kanban-style project manager with real-time updates, roles and analytics.",k:["React","TypeScript","Tailwind CSS","Django","PostgreSQL"],g:"from-brand-500 to-amber-400",cat:"Full-Stack"},
+{t:"Estate Finder",d:"A real estate listing platform with search filters, maps and saved homes.",k:["React","Tailwind CSS","JavaScript"],g:"from-rose-500 to-brand-400",cat:"Frontend"},
+{t:"ShopAPI",d:"A production-ready e-commerce REST API with JWT auth, orders and payments.",k:["Python","Django","PostgreSQL","Git"],g:"from-stone-700 to-brand-600",cat:"Backend"},
+{t:"DevConnect",d:"A social platform for developers to share snippets, follow and collaborate.",k:["React","TypeScript","Django","PostgreSQL"],g:"from-orange-500 to-yellow-300",cat:"Full-Stack"}];
+
+const R=({children,d=0,className=""})=><motion.div className={className} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-60px"}} transition={{duration:.6,delay:d}}>{children}</motion.div>;
+const Head=({k,t,s})=><R className="text-center mb-14"><span className="text-sm font-semibold tracking-widest uppercase text-brand-500">{k}</span><h2 className="mt-2 text-3xl sm:text-4xl font-extrabold">{t}</h2><p className="mt-3 max-w-xl mx-auto text-stone-500 dark:text-stone-400">{s}</p></R>;
+const Sec=({id,children,alt})=><section id={id} className={"py-24 "+(alt?"bg-stone-100/70 dark:bg-stone-900/40":"")}><div className="max-w-6xl mx-auto px-5">{children}</div></section>;
+
+function Theme(){
+  const [m,setM]=useState(()=>{try{return localStorage.getItem("theme")||"system"}catch(e){return "system"}});
+  useEffect(()=>{const q=matchMedia("(prefers-color-scheme: dark)");const ap=()=>document.documentElement.classList.toggle("dark",m==="dark"||(m==="system"&&q.matches));ap();q.addEventListener("change",ap);try{localStorage.setItem("theme",m)}catch(e){}return()=>q.removeEventListener("change",ap)},[m]);
+  const next={system:"light",light:"dark",dark:"system"}[m];
+  return <button onClick={()=>setM(next)} title={"Theme: "+m} className="p-2 rounded-full border border-stone-200 dark:border-stone-800 hover:border-brand-500 hover:text-brand-500 transition"><I n={{system:"monitor",light:"sun",dark:"moon"}[m]}/></button>;
+}
+
+function Nav(){
+  const [o,setO]=useState(false);
+  const {scrollYProgress}=useScroll();const w=useSpring(scrollYProgress,{stiffness:120,damping:25});
+  const L=["About","Skills","Services","Projects","Contact"];
+  return <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-stone-50/75 dark:bg-stone-950/75 border-b border-stone-200/70 dark:border-stone-800/70" style={{paddingTop:"env(safe-area-inset-top,0px)"}}>
+    <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#home" className="font-extrabold text-lg">Shafiq<span className="text-brand-500">.</span></a>
+      <nav className="hidden md:flex gap-8 text-sm font-medium">{L.map(l=><a key={l} href={"#"+l.toLowerCase()} className="hover:text-brand-500 transition">{l}</a>)}</nav>
+      <div className="flex items-center gap-2"><Theme/><button className="md:hidden p-2" onClick={()=>setO(!o)}><I n="menu"/></button></div>
+    </div>
+    <AnimatePresence>{o&&<motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} className="md:hidden overflow-hidden px-5 pb-4 flex flex-col gap-3">{L.map(l=><a key={l} onClick={()=>setO(false)} href={"#"+l.toLowerCase()}>{l}</a>)}</motion.div>}</AnimatePresence>
+    <motion.div className="h-0.5 bg-brand-500 origin-left" style={{scaleX:w}}/>
+  </header>;
+}
+
+function Hero(){
+  const soc=[["github",CONTACT.github],["linkedin",CONTACT.linkedin],["mail","mailto:"+CONTACT.email]];
+  return <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <motion.div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-brand-500/25 blur-3xl" animate={{scale:[1,1.2,1],x:[0,-30,0]}} transition={{duration:9,repeat:Infinity}}/>
+    <motion.div className="absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-brand-300/20 blur-3xl" animate={{scale:[1.1,1,1.1],y:[0,-30,0]}} transition={{duration:11,repeat:Infinity}}/>
+    <div className="relative max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <motion.span initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-500/10 px-3 py-1 text-sm text-brand-600 dark:text-brand-300"><span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"/>Available for work</motion.span>
+        <motion.h1 initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{delay:.1}} className="mt-5 text-4xl sm:text-6xl font-extrabold leading-tight">Hi, I’m <span className="grad">Shafiq Wahidi</span></motion.h1>
+        <motion.p initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="mt-3 text-xl sm:text-2xl font-semibold text-stone-600 dark:text-stone-300">Full-Stack Developer</motion.p>
+        <motion.p initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{delay:.3}} className="mt-4 max-w-lg text-stone-500 dark:text-stone-400">I design and build fast, scalable and beautiful web applications, from polished React interfaces to robust Django back ends.</motion.p>
+        <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{delay:.4}} className="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" className="inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 font-semibold shadow-lg shadow-brand-500/30 transition">View Projects <I n="arrow" c="w-4 h-4"/></a>
+          <a href="resume.pdf" download className="inline-flex items-center gap-2 rounded-xl border border-stone-300 dark:border-stone-700 hover:border-brand-500 hover:text-brand-500 px-6 py-3 font-semibold transition"><I n="download" c="w-4 h-4"/>Download Resume</a>
+        </motion.div>
+        <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}} className="mt-8 flex gap-3">{soc.map(([n,h])=><motion.a whileHover={{y:-4}} key={n} href={h} className="p-2.5 rounded-full border border-stone-200 dark:border-stone-800 hover:border-brand-500 hover:text-brand-500 transition"><I n={n}/></motion.a>)}</motion.div>
+      </div>
+      <motion.div initial={{opacity:0,scale:.85}} animate={{opacity:1,scale:1}} transition={{delay:.3,duration:.7}} className="relative mx-auto">
+        <motion.div animate={{y:[0,-14,0]}} transition={{duration:5,repeat:Infinity}} className="w-64 h-64 sm:w-80 sm:h-80 rounded-[2.5rem] rotate-3 bg-gradient-to-br from-brand-500 via-brand-400 to-amber-300 p-1.5 shadow-2xl shadow-brand-500/30">
+          <div className="w-full h-full rounded-[2.2rem] bg-stone-100 dark:bg-stone-900 flex flex-col items-center justify-center -rotate-3">
+            <div className="w-24 h-24 rounded-full bg-brand-500 text-white text-4xl font-extrabold flex items-center justify-center">SW</div>
+            <p className="mt-4 font-mono text-sm text-stone-500">&lt;/&gt; Replace with your photo</p>
+          </div>
+        </motion.div>
+        {["React","Django","TypeScript"].map((t,i)=><motion.div key={t} animate={{y:[0,i%2?12:-12,0]}} transition={{duration:4+i,repeat:Infinity}} className={"absolute rounded-xl bg-white dark:bg-stone-800 shadow-lg px-3 py-1.5 text-sm font-semibold "+["-top-3 -left-6","top-1/2 -right-8","-bottom-3 left-8"][i]}><span className="text-brand-500">●</span> {t}</motion.div>)}
+      </motion.div>
+    </div>
+  </section>;
+}
+
+function About(){
+  const st=[["1+","Years learning"],["10+","Projects built"],["9","Core technologies"],["100%","Commitment"]];
+  return <Sec id="about" alt><Head k="About me" t="Turning ideas into products" s="A developer who cares about clean code and great user experience."/>
+    <div className="grid md:grid-cols-2 gap-10 items-center">
+      <R><p className="text-stone-600 dark:text-stone-300 leading-relaxed">I’m Shafiq, a full-stack developer who loves building complete products end to end. I work with <b>React, TypeScript and Tailwind CSS</b> on the front end and <b>Python, Django and PostgreSQL</b> on the back end.</p><p className="mt-4 text-stone-600 dark:text-stone-300 leading-relaxed">I focus on readable code, responsive design, accessibility and smooth animations, and I’m always learning something new.</p><p className="mt-5 inline-flex items-center gap-2 text-sm text-stone-500"><I n="pin" c="w-4 h-4 text-brand-500"/>Open to remote and freelance work</p></R>
+      <div className="grid grid-cols-2 gap-4">{st.map(([n,l],i)=><R key={l} d={i*.1}><div className="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 text-center hover:border-brand-500 transition"><div className="text-3xl font-extrabold grad">{n}</div><div className="text-sm text-stone-500 mt-1">{l}</div></div></R>)}</div>
+    </div></Sec>;
+}
+
+const sv = "w-full h-full";
+const LOGOS = {
+  JavaScript: <svg className={sv} viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#F7DF1E"/><text x="22" y="21" textAnchor="end" fontSize="11" fontWeight="800" fontFamily="Inter,sans-serif" fill="#1c1917">JS</text></svg>,
+  TypeScript: <svg className={sv} viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#3178C6"/><text x="22" y="21" textAnchor="end" fontSize="11" fontWeight="800" fontFamily="Inter,sans-serif" fill="#fff">TS</text></svg>,
+  React: <svg className={sv} viewBox="-12 -12 24 24" fill="none" stroke="#61DAFB" strokeWidth="1"><circle r="2" fill="#61DAFB" stroke="none"/><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></svg>,
+  "Tailwind CSS": <svg className={sv} viewBox="0 0 24 24"><path fill="#38BDF8" d="M12 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C13.7 10.6 15 12 18 12c3.2 0 5.200-1.600 6-4.800-1.200 1.600-2.600 2.200-4.200 1.800-.9-.2-1.600-.9-2.300-1.600C16.300 6.200 15 4.800 12 4.800zM6 12c-3.200 0-5.200 1.600-6 4.800 1.200-1.600 2.600-2.200 4.200-1.800.9.200 1.600.9 2.300 1.600 1.200 1.200 2.500 2.600 5.500 2.600 3.200 0 5.200-1.600 6-4.800-1.200 1.600-2.600 2.200-4.200 1.800-.9-.2-1.600-.9-2.300-1.600C10.300 13.400 9 12 6 12z"/></svg>,
+   Python: <svg className={sv} viewBox="0 0 128 128"><path fill="#387EB8" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69 0-2.604 2.073-4.721 4.633-4.721z"/><path fill="#FFE052" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z"/></svg>,
+  Django: <svg className={sv} viewBox="0 0 24 24"><path fill="#44B78B" d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.650-6.600 6.753-6.600.637 0 1.121.051 1.707.204zm0 9.143a3.894 3.894 0 00-1.354-.242c-2.026 0-3.190 1.200-3.190 3.346 0 2.089 1.113 3.234 3.164 3.234.446 0 .858-.032 1.380-.115zM21.206 5.514v9.088c0 3.130-.230 4.636-.917 5.943-.637 1.248-1.478 2.039-3.208 2.907l-3.642-1.720c1.730-.808 2.570-1.510 3.106-2.600.560-1.120.738-2.420.738-5.838V5.514zM17.282.026h3.923v3.628h-3.923z"/></svg>,
+    PostgreSQL: <svg className={sv} viewBox="0 0 24 24"><path fill="#336791" d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg>,
+  Git: <svg className={sv} viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="2.500" transform="rotate(45 12 12)" fill="#F05032"/><path d="M12 8v8M12 14c0-2 3-1.500 3-3.500" fill="none" stroke="#fff" strokeWidth="1.500" strokeLinecap="round"/><g fill="#fff"><circle cx="12" cy="8" r="1.600"/><circle cx="12" cy="16" r="1.600"/><circle cx="15" cy="10.500" r="1.600"/></g></svg>,
+  GitHub: <I n="github" c="w-full h-full"/>
+};
+
+function Skills(){
+  const names=["JavaScript","TypeScript","React","Tailwind CSS","Python","Django","PostgreSQL","Git","GitHub"];
+  return <Sec id="skills"><Head k="Skills" t="Technologies I work with" s="Tools I use every day to ship reliable software."/>
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">{names.map((s,i)=><R key={s} d={i*.05}><motion.div whileHover={{y:-8,scale:1.04}} className="flex flex-col items-center gap-3 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-brand-500 hover:shadow-xl hover:shadow-brand-500/10 p-6 transition"><span className="w-14 h-14 rounded-xl bg-stone-100 dark:bg-stone-800 p-2.5 flex items-center justify-center text-stone-800 dark:text-stone-100">{LOGOS[s]}</span><span className="font-semibold text-sm text-center">{s}</span></motion.div></R>)}</div></Sec>;
+}
+function Services(){
+  return <Sec id="services" alt><Head k="Services" t="What I can do for you" s="End-to-end development services tailored to your goals."/>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{services.map(([ic,t,d],i)=><R key={t} d={i*.07}><motion.div whileHover={{y:-8}} className="group h-full rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-brand-500 hover:shadow-xl hover:shadow-brand-500/10 p-7 transition">
+      <div className="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 group-hover:bg-brand-500 group-hover:text-white flex items-center justify-center transition"><I n={ic} c="w-6 h-6"/></div>
+      <h3 className="mt-5 text-lg font-bold">{t}</h3><p className="mt-2 text-sm text-stone-500 dark:text-stone-400 leading-relaxed">{d}</p></motion.div></R>)}</div></Sec>;
+}
+
+function Projects(){
+  const [f,setF]=useState("All");const cats=["All","Full-Stack","Frontend","Backend"];
+  const list=projects.filter(p=>f==="All"||p.cat===f);
+  return <Sec id="projects"><Head k="Projects" t="Featured work" s="A selection of projects I’ve designed and built."/>
+    <div className="flex justify-center flex-wrap gap-2 mb-10">{cats.map(c=><button key={c} onClick={()=>setF(c)} className={"relative px-4 py-2 rounded-full text-sm font-semibold transition "+(f===c?"text-white":"hover:text-brand-500")}>{f===c&&<motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-brand-500"/>}<span className="relative">{c}</span></button>)}</div>
+    <motion.div layout className="grid md:grid-cols-2 gap-7"><AnimatePresence mode="popLayout">{list.map(p=><motion.article layout key={p.t} initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.9}} whileHover={{y:-8}} className="group overflow-hidden rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-brand-500 hover:shadow-2xl hover:shadow-brand-500/10 transition">
+      <div className={"relative h-52 bg-gradient-to-br "+p.g+" flex items-center justify-center overflow-hidden"}>
+        <div className="absolute inset-0 opacity-20" style={{backgroundImage:"radial-gradient(#fff 1.5px,transparent 1.5px)",backgroundSize:"22px 22px"}}/>
+        <div className="relative w-48 rounded-lg bg-white/90 dark:bg-stone-900/90 shadow-2xl p-3 group-hover:scale-110 transition duration-500"><div className="flex gap-1 mb-2"><i className="w-2 h-2 rounded-full bg-red-400"/><i className="w-2 h-2 rounded-full bg-yellow-400"/><i className="w-2 h-2 rounded-full bg-green-400"/></div><div className="h-2 w-3/4 rounded bg-stone-300 dark:bg-stone-700 mb-2"/><div className="h-2 w-1/2 rounded bg-brand-500/60 mb-2"/><div className="h-10 rounded bg-stone-200 dark:bg-stone-800"/></div>
+        <span className="absolute top-3 left-3 rounded-full bg-black/40 text-white text-xs px-3 py-1">{p.cat}</span></div>
+      <div className="p-6"><h3 className="text-xl font-bold">{p.t}</h3><p className="mt-2 text-sm text-stone-500 dark:text-stone-400">{p.d}</p>
+        <div className="mt-4 flex flex-wrap gap-2">{p.k.map(k=><Chip key={k} t={k}/>)}</div>
+        <div className="mt-6 flex gap-3"><a href={CONTACT.github} className="inline-flex items-center gap-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-brand-500 hover:text-brand-500 px-4 py-2 text-sm font-semibold transition"><I n="github" c="w-4 h-4"/>GitHub</a><a href="#" className="inline-flex items-center gap-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 text-sm font-semibold transition"><I n="ext" c="w-4 h-4"/>Live Preview</a></div></div>
+    </motion.article>)}</AnimatePresence></motion.div></Sec>;
+}
+
+function Contact(){
+  const [s,setS]=useState({n:"",e:"",t:"",m:""});
+  const go=ev=>{ev.preventDefault();const txt="*New message from your portfolio*\n\n*Name:* "+s.n+"\n*Email:* "+s.e+"\n*Title:* "+s.t+"\n\n*Message:*\n"+s.m;window.open("https://wa.me/"+CONTACT.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(txt),"_blank","noopener")};
+  const items=[["phone","WhatsApp",CONTACT.whatsapp,"https://wa.me/"+CONTACT.whatsapp.replace(/\D/g,"")],["mail","Email",CONTACT.email,"mailto:"+CONTACT.email],["linkedin","LinkedIn","/in/your-name",CONTACT.linkedin],["github","GitHub","/your-name",CONTACT.github]];
+  const inp="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-4 py-3 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition";
+  return <Sec id="contact" alt><Head k="Contact" t="Let’s work together" s="Have a project in mind? Send me a message and I’ll reply soon."/>
+    <div className="grid md:grid-cols-2 gap-8">
+      <div className="space-y-4">{items.map(([ic,l,v,h],i)=><R key={l} d={i*.08}><a href={h} className="flex items-center gap-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-brand-500 p-4 transition"><span className="w-11 h-11 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center"><I n={ic}/></span><span><span className="block text-xs text-stone-500">{l}</span><span className="font-semibold">{v}</span></span></a></R>)}</div>
+      <R><form onSubmit={go} className="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 space-y-4">
+        <input required className={inp} placeholder="Your name" value={s.n} onChange={e=>setS({...s,n:e.target.value})}/>
+        <input required type="email" className={inp} placeholder="Your email" value={s.e} onChange={e=>setS({...s,e:e.target.value})}/>
+        <input required className={inp} placeholder="Message title" value={s.t} onChange={e=>setS({...s,t:e.target.value})}/>
+        <textarea required rows="4" className={inp} placeholder="Your message" value={s.m} onChange={e=>setS({...s,m:e.target.value})}/>
+        <button className="w-full rounded-xl bg-brand-500 hover:bg-brand-600 text-white py-3 font-semibold transition inline-flex items-center justify-center gap-2"><I n="phone" c="w-4 h-4"/>Send via WhatsApp</button></form></R>
+    </div></Sec>;
+}
+
+function App(){
+  const [top,setTop]=useState(false);
+  useEffect(()=>{const h=()=>setTop(scrollY>600);addEventListener("scroll",h);return()=>removeEventListener("scroll",h)},[]);
+  return <>
+    <Nav/><Hero/><About/><Skills/><Services/><Projects/><Contact/>
+    <footer className="py-8 text-center text-sm text-stone-500 border-t border-stone-200 dark:border-stone-800">© {new Date().getFullYear()} Shafiq Wahidi. Built with React, Tailwind CSS & Framer Motion.</footer>
+    <AnimatePresence>{top&&<motion.a href="#home" initial={{opacity:0,scale:.5}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:.5}} className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-brand-500 text-white shadow-lg -rotate-90"><I n="arrow"/></motion.a>}</AnimatePresence>
+  </>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
