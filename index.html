@@ -25,7 +25,7 @@ const {useState,useEffect}=React;
 const P={sun:"M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z",moon:"M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z",monitor:"M3 4h18v12H3zM8 20h8M12 16v4",github:"M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",linkedin:"M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 2a2 2 0 110 4 2 2 0 010-4z",mail:"M3 5h18v14H3zM3 7l9 6 9-6",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2",download:"M12 3v12m0 0l-4-4m4 4l4-4M4 21h16",ext:"M14 3h7v7m0-7L10 14M19 14v6H4V5h6",layout:"M3 3h18v18H3zM3 9h18M9 21V9",server:"M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01",db:"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",rocket:"M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 012-4 12 12 0 019-5c0 3-1 6-5 9a22 22 0 01-4 2zM9 12H4s.5-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.5 4-2c1-1.6 0-5 0-5",code:"M16 18l6-6-6-6M8 6l-6 6 6 6",arrow:"M5 12h14m-6-6l6 6-6 6",menu:"M4 6h16M4 12h16M4 18h16",pin:"M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 7a3 3 0 100 6 3 3 0 000-6z",star:"M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"};
 const I=({n,c="w-5 h-5"})=><svg className={c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P[n]}/></svg>;
 
-const CONTACT={whatsapp:"+93 700 000 000",email:"hello@example.com",linkedin:"https://linkedin.com/in/your-name",github:"https://github.com/your-name"};
+const CONTACT={whatsapp:"+93 779 525 467",email:"shafiqwahidi13@gmail.com",github:"https://github.com/shafiqdevv"};
 const TECH={JavaScript:"#F7DF1E",TypeScript:"#3178C6",React:"#61DAFB","Tailwind CSS":"#38BDF8",Python:"#3776AB",Django:"#44B78B",PostgreSQL:"#336791",Git:"#F05032",GitHub:"#8b8b8b"};
 const Chip=({t})=><span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 px-2.5 py-1 text-xs font-medium"><i className="w-2 h-2 rounded-full" style={{background:TECH[t]||"#D97757"}}/>{t}</span>;
 
@@ -63,7 +63,7 @@ function Nav(){
 }
 
 function Hero(){
-  const soc=[["github",CONTACT.github],["linkedin",CONTACT.linkedin],["mail","mailto:"+CONTACT.email]];
+  const soc=[["github",CONTACT.github],["mail","mailto:"+CONTACT.email]];
   return <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
     <motion.div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-brand-500/25 blur-3xl" animate={{scale:[1,1.2,1],x:[0,-30,0]}} transition={{duration:9,repeat:Infinity}}/>
     <motion.div className="absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-brand-300/20 blur-3xl" animate={{scale:[1.1,1,1.1],y:[0,-30,0]}} transition={{duration:11,repeat:Infinity}}/>
@@ -75,15 +75,14 @@ function Hero(){
         <motion.p initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{delay:.3}} className="mt-4 max-w-lg text-stone-500 dark:text-stone-400">I design and build fast, scalable and beautiful web applications, from polished React interfaces to robust Django back ends.</motion.p>
         <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{delay:.4}} className="mt-8 flex flex-wrap gap-3">
           <a href="#projects" className="inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white px-6 py-3 font-semibold shadow-lg shadow-brand-500/30 transition">View Projects <I n="arrow" c="w-4 h-4"/></a>
-          <a href="resume.pdf" download className="inline-flex items-center gap-2 rounded-xl border border-stone-300 dark:border-stone-700 hover:border-brand-500 hover:text-brand-500 px-6 py-3 font-semibold transition"><I n="download" c="w-4 h-4"/>Download Resume</a>
+          <a href="Shafiq_Wahidi_CV.pdf" download className="inline-flex items-center gap-2 rounded-xl border border-stone-300 dark:border-stone-700 hover:border-brand-500 hover:text-brand-500 px-6 py-3 font-semibold transition"><I n="download" c="w-4 h-4"/>Download Resume</a>
         </motion.div>
         <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}} className="mt-8 flex gap-3">{soc.map(([n,h])=><motion.a whileHover={{y:-4}} key={n} href={h} className="p-2.5 rounded-full border border-stone-200 dark:border-stone-800 hover:border-brand-500 hover:text-brand-500 transition"><I n={n}/></motion.a>)}</motion.div>
       </div>
-      <motion.div initial={{opacity:0,scale:.85}} animate={{opacity:1,scale:1}} transition={{delay:.3,duration:.7}} className="relative mx-auto">
-        <motion.div animate={{y:[0,-14,0]}} transition={{duration:5,repeat:Infinity}} className="w-64 h-64 sm:w-80 sm:h-80 rounded-[2.5rem] rotate-3 bg-gradient-to-br from-brand-500 via-brand-400 to-amber-300 p-1.5 shadow-2xl shadow-brand-500/30">
-          <div className="w-full h-full rounded-[2.2rem] bg-stone-100 dark:bg-stone-900 flex flex-col items-center justify-center -rotate-3">
-            <div className="w-24 h-24 rounded-full bg-brand-500 text-white text-4xl font-extrabold flex items-center justify-center">SW</div>
-            <p className="mt-4 font-mono text-sm text-stone-500">&lt;/&gt; Replace with your photo</p>
+      <motion.div initial={{opacity:0,scale:.85}} animate={{opacity:1,scale:1}} transition={{delay:.3,duration:.7}} className="relative mx-auto ">
+        <motion.div animate={{y:[0,-14,0]}} transition={{duration:5,repeat:Infinity}} className="w-64 h-64 sm:w-80 sm:h-80 rounded-[2.5rem] rotate-3 bg-gradient-to-br from-brand-500 via-brand-400 to-amber-300 p-1.5 shadow-2xl shadow-brand-500/30 ">
+          <div className="w-full  h-full overflow-hidden rounded-[2.2rem] bg-stone-100 dark:bg-stone-900 flex flex-col items-center justify-center -rotate-3 ">
+            <img src="./image/my-Image.png" alt="" className="w-full h-full object-cover"/>
           </div>
         </motion.div>
         {["React","Django","TypeScript"].map((t,i)=><motion.div key={t} animate={{y:[0,i%2?12:-12,0]}} transition={{duration:4+i,repeat:Infinity}} className={"absolute rounded-xl bg-white dark:bg-stone-800 shadow-lg px-3 py-1.5 text-sm font-semibold "+["-top-3 -left-6","top-1/2 -right-8","-bottom-3 left-8"][i]}><span className="text-brand-500">●</span> {t}</motion.div>)}
@@ -145,7 +144,7 @@ function Projects(){
 function Contact(){
   const [s,setS]=useState({n:"",e:"",t:"",m:""});
   const go=ev=>{ev.preventDefault();const txt="*New message from your portfolio*\n\n*Name:* "+s.n+"\n*Email:* "+s.e+"\n*Title:* "+s.t+"\n\n*Message:*\n"+s.m;window.open("https://wa.me/"+CONTACT.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(txt),"_blank","noopener")};
-  const items=[["phone","WhatsApp",CONTACT.whatsapp,"https://wa.me/"+CONTACT.whatsapp.replace(/\D/g,"")],["mail","Email",CONTACT.email,"mailto:"+CONTACT.email],["linkedin","LinkedIn","/in/your-name",CONTACT.linkedin],["github","GitHub","/your-name",CONTACT.github]];
+  const items=[["phone","WhatsApp",CONTACT.whatsapp,"https://wa.me/"+CONTACT.whatsapp.replace(/\D/g,"")],["mail","Email",CONTACT.email,"mailto:"+CONTACT.email],["github","GitHub","github.com/shafiqdevv",CONTACT.github]];
   const inp="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-4 py-3 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition";
   return <Sec id="contact" alt><Head k="Contact" t="Let’s work together" s="Have a project in mind? Send me a message and I’ll reply soon."/>
     <div className="grid md:grid-cols-2 gap-8">
